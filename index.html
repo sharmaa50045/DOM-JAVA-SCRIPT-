@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="header">Welcome</h1>
+    <input type="text" id="userInput" placeholder="Enter Your Name">
+    <button id="updateButton">Update Name</button>
+    <script>
+        const header = document.getElementById("header");
+        const userInput = document.getElementById("userInput");
+        const updateButton = document.getElementById("updateButton");
+        updateButton.addEventListener("click",()=> {
+            header.textContent = `Hello ${userInput.value}`;
+        })
+    </script>
+</body>
+</html>

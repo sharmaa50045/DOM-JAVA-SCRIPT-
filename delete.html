@@ -1,0 +1,56 @@
+<h1>To Do List</h1>
+<input type="text" id="taskinput" placeholder="Enter Task">
+<button id="addTaskButton">Add Task</button>
+<ul id="taskList"></ul>
+<button id="cleartaskButton">Clear All Tasks</button>
+
+<script>
+    const taskInput = document.getElementById("taskinput");
+    const addTaskButton = document.getElementById("addTaskButton");
+    const taskList = document.getElementById("taskList");
+    const cleartaskButton = document.getElementById("cleartaskButton");
+
+    // Add Task Button ka kaam
+    addTaskButton.addEventListener("click", () => {
+        let taskText = taskInput.value.trim();
+
+        // Agar text box empty hai to kuch mat karo
+        if (taskText === "") return;
+
+        // Ek naya li banao
+        let li = document.createElement("li");
+
+        // Task ka text span me rakho taaki usme style lag sake
+        let span = document.createElement("span");
+        span.textContent = taskText;
+
+        // Click karne par task complete mark ho jaye
+        span.addEventListener("click", () => {
+            span.style.textDecoration = 
+                span.style.textDecoration === "line-through" ? "none" : "line-through";
+        });
+
+        // Delete button banao
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "❌";
+        deleteBtn.style.marginLeft = "10px";
+        deleteBtn.addEventListener("click", () => {
+            li.remove(); // List se task hata do
+        });
+
+        // li me text aur delete button add karo
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+
+        // list me add karo
+        taskList.appendChild(li);
+
+        // input box clear karo
+        taskInput.value = "";
+    });
+
+    // Clear All button ka kaam
+    cleartaskButton.addEventListener("click", () => {
+        taskList.innerHTML = "";
+    });
+</script>

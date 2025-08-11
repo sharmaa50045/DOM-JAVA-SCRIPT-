@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="" id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+        <br><br>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+    <p id="error" style="color: red; display: none;">Invailed Credential</p>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        const error = document.getElementById("error");
+
+        loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (username.value === "admin" && password.value === "1234") {
+                alert("login successful");
+                error.style.display = "none";
+            } else {
+                error.style.display = "block";
+                error.textContent = "invalid username or password";
+            }
+        })
+    </script>
+</body>
+
+</html>
